@@ -1,0 +1,37 @@
+Listen 8001
+<VirtualHost *:8001>
+
+    ProxyPreserveHost On
+    ProxyPass /app1/ http://127.0.0.1:8002/
+    ProxyPassReverse /app1/ http://127.0.0.1:8002/
+
+   ProxyPass /app2/ http://10.0.0.48:8002/
+   ProxyPassReverse /app2/ http://10.0.0.48:8002/
+
+</VirtualHost>
+---------------------------------------------------------------------------------------------------------
+server {
+        listen       8002;
+        listen       [::]:8002;
+        server_name  _;
+        root         /usr/share/nginx/html;
+
+        # Load configuration files for the default server block.
+        include /etc/nginx/default.d/*.conf;
+
+        error_page 404 /404.html;
+        location = /404.html {
+        }
+
+        error_page 500 502 503 504 /50x.html;
+        location = /50x.html {
+        }
+    }
+-----------------------------------------------------------------------------------------------------------
+<html>
+<h1>thus is apache on vm1(10.0.0.41)</h1>
+</html>
+--------------------------------------------------------------------------------------------------------
+<html>
+<h1>this is nginx on vm1 (10.0.0.41) </h1>
+</html>
